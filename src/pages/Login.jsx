@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import API from "../services/Api"
-// import { isValidEmail, isStrongPassword } from "../utils/validators";
+import { isValidEmail, isStrongPassword } from "../utils/validators";
 
 export default function Login() {
   const [email, setEmail] = useState("");
