@@ -11,7 +11,12 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         required: true
-    }
+    },
+    //added for RBAC
+    role: {
+        type: String,
+         enum: ['admin','editor','author','reader'], 
+         default: 'reader'}
 });
 
 //Automatically hash pw before saving

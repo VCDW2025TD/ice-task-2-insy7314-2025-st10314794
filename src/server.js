@@ -34,6 +34,9 @@ mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         https.createServer(sslOptions, app).listen(PORT, ()=> {
             console.log(`Secure server running at https://localhost:${PORT}`);
+            console.log(
+    `CSP mode: ${process.env.NODE_ENV !== "production" ? "REPORT-ONLY (dev)" : "ENFORCED (prod)"}`
+  );
         });
     })
     .catch((err) => {

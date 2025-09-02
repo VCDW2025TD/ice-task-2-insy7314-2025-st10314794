@@ -23,6 +23,39 @@ const app = express();
 //Apply helmet middleware to secure app by setting HTTP headers
 app.use(helmet());
 
+
+// and network requests. This blocks inline/eval scripts and all 3rd-party resources by default.
+const cspDirectives = {
+  defaultSrc: ["'self'"],
+  scriptSrc: ["'self'"],   // no inline scripts, no eval, no external CDNs
+  styleSrc: ["'self'"],    // no inline styles, no external styles
+  imgSrc: ["'self'"],      // images must come from our origin
+  connectSrc: ["'self'"],  // fetch/XHR/WebSocket to our origin only
+  frameAncestors: ["'none'"], // cannot embed this site in iframes (prevents clickjacking)
+  upgradeInsecureRequests: [] // if serving over https, upgrade http->https automatically
+};
+//adding CSP
+app.use(
+    helmet.contentSecurityPolicy({
+        directives: {
+            ...cspDirectives,
+             // WHY: Tell the browser where to POST violation reports so we can review them during the lab.
+             "report-uri": ["/csp-report"],
+    },
+      // WHY: In dev we want to SEE violations without breaking the app.
+    // In production we will enforce (block) instead.
+    // reportOnly: process.env.NODE_ENV !== "production",
+    reportOnly: false,
+
+})
+);
+
+//Receive browser violation repoports
+app.post("/csp-report", (req,res) => {
+    console.log("CSP Violation Report:", JSON.stringify(req.body, null, 2));
+    res.sendStatus(204);
+});
+
 // //enable cors
 // app.use(cors());
 
@@ -52,6 +85,10 @@ app.get("/api/protected", protect, (req,res) => {
     });
 });
 
+//Added ofr RBAC and using routes for post
+const postRoutes = require("../routes/postRoutes");
+app.use("/api/posts", postRoutes);
+
 //Define simple route at root url to confirm server runs
 app.get('/', (req, res) => {
     res.send("Secure blog API is running")
@@ -62,6 +99,13 @@ app.get('/test', (req,res) =>{
     res.json({message: "This is secure Blog JSON response"});
 }
 );
+
+//testing for errors -- temp
+app.use((err, req, res, next) => {
+  console.error(err.stack);  // <-- shows full error in terminal
+  res.status(500).send(err.message);
+});
+
 
 //export app so can be used in server .js
 module.exports = app;
