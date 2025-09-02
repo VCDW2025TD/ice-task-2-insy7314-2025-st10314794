@@ -5,12 +5,12 @@ const permissions = require("../src/utils/permissions");
 
 
 //readers
-exports.SubmitComment = async (req,res) => {
+exports.submitComment = async (req,res) => {
     try{
-        const comment = Comment.create({
-            postId: req.postId,
-            author: req.user,
-            text: req.text,
+        const comment =  await Comment.create({
+            postId: req.params.postId,
+            author: req.user.id,
+            text: req.body.text,
             status: "pending"
             })
         
@@ -24,11 +24,15 @@ exports.SubmitComment = async (req,res) => {
 //Editors & admins only
 exports.approveComment = async (req,res) => {
     try{
-        const comment = await Comment.findById(req.params.id);
-        if (! comment ) return res.status(404).json({ message: "Comment not found"});
+        const comment = await Comment.findById(req.params.commentId);
+        if (!comment ) return res.status(404).json({ message: "Comment not found"});
 
         if( !permissions.canApproveComment(req.user))
             return res.status(403).json({ message: "Only admins and editors can approve a comment"})
+
+        comment.status = "approved";
+        comment.save();
+        res.json(comment);
 
     } catch (err){
         console.log("Erorr:" + err)
@@ -43,8 +47,11 @@ exports.approveComment = async (req,res) => {
 //Everybody
 exports.viewComments = async (req,res) => {
     try{
+        const comments = await Comment.find({ status : "approved"});
+        res.json(comments)
 
     } catch (err){
-        
+        console.log(err)
+        res.status(500).json({ message: "Server error"});
     }
 }

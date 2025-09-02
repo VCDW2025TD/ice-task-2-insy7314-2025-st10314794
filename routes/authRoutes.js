@@ -19,7 +19,7 @@ router.post("/login",loginLimiter,loginRules, authController.login );
 router.post("/create-user", authController.adminCreateUser);
 
 //temp added == seeding admin
-router.post("/seed-admin", authController.seedAdmin);
+// router.post("/seed-admin", authController.seedAdmin);
 
 
 module.exports = router;

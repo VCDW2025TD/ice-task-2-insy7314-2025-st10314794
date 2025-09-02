@@ -89,6 +89,11 @@ app.get("/api/protected", protect, (req,res) => {
 const postRoutes = require("../routes/postRoutes");
 app.use("/api/posts", postRoutes);
 
+//added for comments
+const commentRoutes = require("../routes/commentRoutes");
+app.use("/api/comments", commentRoutes);
+
+
 //Define simple route at root url to confirm server runs
 app.get('/', (req, res) => {
     res.send("Secure blog API is running")
