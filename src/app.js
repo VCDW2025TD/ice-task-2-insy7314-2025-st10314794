@@ -20,6 +20,8 @@ dotenv.config();
 //create instance of express application
 const app = express();
 
+app.set('trust proxy', 1); // '1' means trust the first proxy in front
+
 //Apply helmet middleware to secure app by setting HTTP headers
 app.use(helmet());
 
