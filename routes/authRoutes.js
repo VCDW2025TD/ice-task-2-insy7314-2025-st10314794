@@ -4,7 +4,7 @@ const authController = require("../controllers/authController");
 const {registerRules, loginRules} = require("../src/utils/validators");
 // const rateLimit = require("express-rate-limit")
 const router = express.Router();
-const {registerLimiter, loginLimiter, limiter, emailLimiter} = require("../middleware/rateLimiter");
+const {registerLimiter, loginLimiter, limiter, emailLimiter, banner} = require("../middleware/rateLimiter");
 
 //Brute force limiter for login - Added  --> securing login --> 3) Wiring validators intoroutes
 // const loginLimiter = rateLimit({windowsMS: 10 * 60 * 1000, max: 20});
@@ -14,7 +14,7 @@ const {registerLimiter, loginLimiter, limiter, emailLimiter} = require("../middl
 
 //adjusted --> securing login --> 3) Wiring validators intoroutes
 router.post("/register", registerLimiter,registerRules, authController.register);
-router.post("/login", emailLimiter, loginLimiter,loginRules, authController.login );
+router.post("/login", loginLimiter, banner, bannerEmail, emailLimiter ,loginRules, authController.login );
 
 ///admin create user
 router.post("/create-user", authController.adminCreateUser);
