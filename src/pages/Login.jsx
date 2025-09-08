@@ -2,8 +2,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import API from "../services/Api"
+import API from "../services/Api";
 import { isValidEmail, isStrongPassword } from "../utils/validators";
+import { getUserRole } from "../services/auth";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -43,6 +44,8 @@ export default function Login() {
 
       // save token in localStorage
       localStorage.setItem("token", res.data.token);
+      //added for rbac impl (custom)
+      localStorage.setItem("role", res.data.user.role)
 
       // redirect to dashboard
       navigate("/dashboard");
