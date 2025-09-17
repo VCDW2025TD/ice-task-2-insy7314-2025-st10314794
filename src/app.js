@@ -107,6 +107,14 @@ app.get('/test', (req,res) =>{
 }
 );
 
+//added -> Liniting & unit testing
+app.get('/health', (req,res) =>{
+    res.status(200).json({
+        ok:true,
+        ts: Date.now()
+    })
+});
+
 //testing for errors -- temp
 app.use((err, req, res, next) => {
   console.error(err.stack);  // <-- shows full error in te  rminal
