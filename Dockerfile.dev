@@ -1,0 +1,15 @@
+From node:20-alpine
+
+WORKDIR /usr/src/app
+
+#Installl deps first for better caching
+COPY package*.json ./
+RUN npm caching
+
+#bring in soucr
+COPY . .
+
+EXPOSE 3000
+
+#nodemon is already in devDeps; compose will run npm rundev
+CMD ["npm","run", "dev"]
